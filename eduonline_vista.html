@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="EduOnline: aprende habilidades prácticas con cursos en línea.">
+  <meta name="theme-color" content="#080914">
+  <title>EduOnline | Aprende algo nuevo cada día</title>
+
+  <!-- Bootstrap 5.3: estilos -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Iconos de Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Orbitron:wght@700;900&display=swap">
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiM2ZDRkZjQiLz48cGF0aCBkPSJNOCAyNyAzMiAxNmwyNCAxMS0yNCAxMXpNMTkgMzZ2OWM4IDYgMTggNiAyNiAwdi05bC0xMyA2eiIgZmlsbD0iI2ZmZiIvPjwvc3ZnPgo=">
+  <style>
+/* EDUONLINE - estilos propios. Bootstrap se encarga de la estructura responsive. */
+:root {
+  --navy: #102a43;
+  --navy-2: #173f5f;
+  --blue: #2476d2;
+  --cyan: #37c6d0;
+  --ink: #243b53;
+  --muted: #627d98;
+  --pale: #f3f8fc;
+  --line: #e2eaf1;
+  --shadow: 0 16px 42px rgba(16, 42, 67, .10);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+body { font-family: Inter, "Segoe UI", Arial, sans-serif; color: var(--ink); background: #fff; }
+a { text-decoration: none; }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 2000; background: #fff; padding: 10px 14px; }
+.skip-link:focus { left: 10px; }
+.navbar-edu { background: var(--navy); box-shadow: 0 4px 18px rgba(16,42,67,.14); min-height: 72px; }
+.navbar-brand { font-size: 1.35rem; letter-spacing: -.5px; }
+.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px; color: var(--navy); background: var(--cyan); }
+.brand-light { color: #8ee8e7; }
+.navbar-edu .nav-link { color: rgba(255,255,255,.82); font-weight: 600; padding: .7rem .9rem !important; }
+.navbar-edu .nav-link:hover, .navbar-edu .nav-link:focus { color: #fff; }
+.dropdown-menu { border: 0; border-radius: 12px; padding: .55rem; box-shadow: var(--shadow); }
+.dropdown-item { border-radius: 8px; padding: .55rem .8rem; color: var(--ink); }
+.dropdown-item:hover { background: #eaf5ff; color: var(--blue); }
+.cart-nav-btn { border-radius: 999px; padding: .48rem .85rem; }
+.hero-section { padding: 76px 0 46px; background: radial-gradient(circle at 90% 5%, #dff8fa 0, transparent 28%), linear-gradient(180deg,#f4faff 0%,#fff 100%); overflow: hidden; }
+.hero-heading { max-width: 790px; margin: 0 auto 34px; }
+.eyebrow { display: inline-block; color: var(--blue); font-size: .73rem; letter-spacing: 1.8px; font-weight: 800; margin-bottom: 12px; }
+.hero-heading h1 { color: var(--navy); font-size: clamp(2.25rem,5vw,4rem); font-weight: 850; letter-spacing: -2px; line-height: 1.08; margin-bottom: 16px; }
+.hero-heading h1 span, .section-heading h2 span { color: var(--blue); }
+.hero-heading p { color: var(--muted); font-size: 1.08rem; max-width: 650px; margin: auto; line-height: 1.7; }
+.hero-carousel { border-radius: 22px; overflow: hidden; background: var(--navy); }
+.hero-carousel .carousel-item { height: clamp(330px, 43vw, 510px); }
+.hero-carousel img { height: 100%; object-fit: cover; filter: brightness(.58); }
+.hero-carousel .carousel-caption { left: 9%; right: 12%; bottom: 15%; max-width: 650px; }
+.slide-tag { display: inline-block; color: #a6f3ef; font-size: .72rem; letter-spacing: 2px; font-weight: 800; margin-bottom: 12px; }
+.carousel-caption h2 { font-size: clamp(1.8rem,4vw,3.25rem); font-weight: 800; letter-spacing: -1px; }
+.carousel-caption p { font-size: 1.05rem; color: rgba(255,255,255,.88); }
+.btn-primary { background: var(--blue); border-color: var(--blue); border-radius: 9px; padding: .7rem 1.15rem; font-weight: 700; }
+.btn-primary:hover { background: #155da9; border-color: #155da9; transform: translateY(-1px); }
+.hero-stats { max-width: 640px; margin: 28px auto 0; }
+.hero-stats strong, .hero-stats span { display: block; }
+.hero-stats strong { color: var(--navy); font-size: 1.45rem; font-weight: 850; }
+.hero-stats span { color: var(--muted); font-size: .82rem; }
+.benefits-section { background: #fff; }
+.benefit-card { display: flex; align-items: center; gap: 16px; height: 100%; padding: 20px; border: 1px solid var(--line); border-radius: 16px; transition: .2s ease; }
+.benefit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.benefit-icon { flex: 0 0 52px; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 15px; color: var(--blue); background: #eaf4ff; font-size: 1.45rem; }
+.benefit-card h3 { font-size: 1rem; color: var(--navy); font-weight: 800; margin: 0 0 4px; }
+.benefit-card p { color: var(--muted); font-size: .88rem; margin: 0; }
+.section-space { padding: 88px 0; }
+.section-heading { max-width: 700px; margin: 0 auto 38px; }
+.section-heading h2 { font-size: clamp(2rem,4vw,2.8rem); font-weight: 850; color: var(--navy); letter-spacing: -1px; }
+.section-heading p { color: var(--muted); }
+.courses-section { background: var(--pale); }
+.filter-bar { background: #fff; border: 1px solid var(--line); padding: 13px; border-radius: 15px; }
+.search-box { position: relative; }
+.search-box i { position: absolute; top: 50%; left: 14px; transform: translateY(-50%); color: #829ab1; }
+.search-box .form-control { padding-left: 40px; }
+.form-control, .form-select { min-height: 46px; border-color: #dce6ef; border-radius: 9px; color: var(--ink); }
+.form-control:focus, .form-select:focus { border-color: #7bb7ef; box-shadow: 0 0 0 .2rem rgba(36,118,210,.12); }
+.results-label { color: var(--muted); font-size: .88rem; }
+.course-card { height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: #fff; box-shadow: 0 6px 20px rgba(16,42,67,.045); transition: transform .22s ease, box-shadow .22s ease; }
+.course-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+.course-image-wrap { position: relative; height: 190px; overflow: hidden; background: #dceaf5; }
+.course-image { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.course-card:hover .course-image { transform: scale(1.05); }
+.course-category { position: absolute; top: 13px; left: 13px; background: rgba(16,42,67,.88); color: #fff; padding: 6px 10px; border-radius: 999px; font-size: .7rem; font-weight: 700; }
+.course-body { display: flex; flex-direction: column; padding: 20px; min-height: 255px; }
+.course-body h3 { font-size: 1.12rem; line-height: 1.35; color: var(--navy); font-weight: 800; margin: 10px 0 8px; }
+.course-description { color: var(--muted); font-size: .88rem; line-height: 1.55; min-height: 42px; }
+.course-meta { display: flex; flex-wrap: wrap; gap: 13px; color: var(--muted); font-size: .78rem; margin: 10px 0 16px; }
+.course-meta i { color: var(--blue); margin-right: 4px; }
+.level-badge { display: inline-block; padding: 5px 9px; border-radius: 6px; font-size: .7rem; font-weight: 800; background: #e8f8f2; color: #16845c; }
+.level-intermedio { background: #fff4df; color: #a76500; }
+.level-avanzado { background: #fce9eb; color: #b42335; }
+.course-bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; }
+.course-price { color: var(--navy); font-size: 1.25rem; font-weight: 850; white-space: nowrap; }
+.course-price small { display: block; color: #829ab1; font-size: .67rem; font-weight: 500; }
+.course-bottom .btn { padding: .55rem .8rem; font-size: .82rem; white-space: nowrap; }
+.course-bottom .btn.added { background: #16845c; border-color: #16845c; }
+.empty-state { text-align: center; padding: 50px 20px; color: var(--muted); }
+.empty-state i { font-size: 2.5rem; color: #9fb3c8; }
+.empty-state h3 { color: var(--navy); margin-top: 12px; }
+.about-section { background: #fff; }
+.about-image-wrap { position: relative; padding: 0 25px 25px 0; }
+.about-image { width: 100%; height: 420px; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow); }
+.about-image-wrap:after { content: ""; position: absolute; z-index: 0; width: 55%; height: 55%; right: 0; bottom: 0; border: 5px solid var(--cyan); border-radius: 20px; }
+.about-image { position: relative; z-index: 1; }
+.about-stamp { position: absolute; z-index: 2; right: -5px; top: 28px; display: flex; flex-direction: column; background: var(--navy); color: #fff; padding: 15px 20px; border-radius: 13px; box-shadow: var(--shadow); }
+.about-stamp strong { color: #8ee8e7; font-size: 1.1rem; }
+.about-stamp span { font-size: .78rem; }
+.display-title { color: var(--navy); font-weight: 850; font-size: clamp(2rem,4vw,2.8rem); letter-spacing: -1px; line-height: 1.15; margin-bottom: 18px; }
+.about-copy { color: var(--muted); line-height: 1.8; }
+.about-point { display: flex; gap: 10px; align-items: center; margin: 13px 0; font-weight: 600; font-size: .92rem; }
+.about-point i { color: #16a477; font-size: 1.1rem; }
+.faq-section { background: var(--pale); }
+.narrow-container { max-width: 850px; }
+.faq-accordion { border-radius: 14px; overflow: hidden; box-shadow: 0 8px 26px rgba(16,42,67,.05); }
+.faq-accordion .accordion-item { border: 0; border-bottom: 1px solid var(--line); }
+.faq-accordion .accordion-button { color: var(--navy); font-weight: 750; padding: 20px 22px; box-shadow: none; }
+.faq-accordion .accordion-button:not(.collapsed) { color: var(--blue); background: #fff; }
+.faq-accordion .accordion-body { color: var(--muted); line-height: 1.7; }
+.footer-edu { background: var(--navy); color: rgba(255,255,255,.75); }
+.footer-brand { display: inline-block; color: #fff; font-size: 1.55rem; font-weight: 850; }
+.footer-brand i { color: var(--cyan); }
+.footer-about { max-width: 310px; line-height: 1.7; font-size: .9rem; }
+.footer-title { color: #fff; font-size: 1rem; font-weight: 800; margin: 5px 0 18px; }
+.footer-links, .contact-list { list-style: none; padding: 0; margin: 0; }
+.footer-links li { margin: 10px 0; }
+.footer-links a { color: rgba(255,255,255,.72); font-size: .9rem; }
+.footer-links a:hover { color: #8ee8e7; padding-left: 3px; }
+.contact-list li { display: flex; gap: 11px; align-items: flex-start; margin: 12px 0; font-size: .88rem; }
+.contact-list i { color: var(--cyan); font-size: 1rem; }
+.social-links { display: flex; gap: 9px; margin-top: 18px; }
+.social-links a { width: 36px; height: 36px; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.12); border-radius: 50%; transition: .2s; }
+.social-links a:hover { color: var(--navy); background: var(--cyan); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.14); padding: 18px 0; font-size: .78rem; color: rgba(255,255,255,.58); }
+.offcanvas { border: 0; }
+.offcanvas-header { padding: 25px 24px 15px; }
+.offcanvas-body { padding: 10px 24px 25px; }
+.cart-row { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.cart-row h3 { font-size: .92rem; font-weight: 750; color: var(--navy); margin: 0 0 4px; }
+.cart-row p { font-size: .78rem; color: var(--muted); margin: 0; }
+.cart-row strong { white-space: nowrap; color: var(--navy); font-size: .9rem; }
+.remove-course { border: 0; background: transparent; color: #c0394b; padding: 5px 0 0; font-size: .75rem; }
+.cart-empty { text-align: center; padding: 38px 10px; color: var(--muted); }
+.cart-empty i { font-size: 2.4rem; color: #9fb3c8; }
+.cart-total { border-top: 2px solid var(--line); padding-top: 18px; }
+.cart-total strong { color: var(--navy); }
+@media (max-width: 991.98px) {
+  .navbar-edu .navbar-collapse { padding: 12px 0 18px; }
+  .navbar-edu .nav-link { padding: .55rem 0 !important; }
+  .cart-nav-btn { margin-top: 8px; }
+}
+@media (max-width: 767.98px) {
+  .hero-section { padding-top: 48px; }
+  .hero-heading h1 { letter-spacing: -1px; }
+  .hero-carousel { border-radius: 15px; }
+  .hero-carousel .carousel-item { height: 390px; }
+  .hero-carousel .carousel-caption { left: 9%; right: 8%; bottom: 13%; }
+  .carousel-caption p { font-size: .9rem; }
+  .carousel-caption .btn { font-size: .9rem; padding: .55rem .8rem; }
+  .section-space { padding: 65px 0; }
+  .about-image { height: 320px; }
+}
+@media (max-width: 420px) {
+  .hero-carousel .carousel-item { height: 350px; }
+  .hero-stats strong { font-size: 1.2rem; }
+  .hero-stats span { font-size: .72rem; }
+  .course-body { padding: 16px; }
+}
+
+/* ===== TEMA NEÓN ===== */
+:root { --navy:#f8f8ff; --ink:#e6e6f5; --muted:#a7abc4; --blue:#54dcff; --cyan:#27e0ff; --purple:#9b5cff; --pale:transparent; --line:rgba(255,255,255,.11); --shadow:0 18px 40px rgba(83,60,200,.3); }
+body { color:var(--ink); background:radial-gradient(ellipse at 10% 8%,rgba(91,47,190,.23),transparent 32%),radial-gradient(ellipse at 90% 35%,rgba(0,188,255,.12),transparent 30%),#080914; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.17; background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px); background-size:46px 46px; }
+h1,h2,.navbar-brand,.footer-brand { font-family:Orbitron,sans-serif; }
+.section-heading h2,.display-title,.carousel-caption h2 { text-transform:uppercase; }
+.navbar-edu { background:rgba(7,8,20,.92); border-bottom:1px solid rgba(155,92,255,.25); }
+.brand-mark { color:#fff; background:linear-gradient(135deg,var(--purple),#435dff 65%,var(--cyan)); box-shadow:0 0 22px rgba(119,91,255,.55); }
+.brand-light,.about-stamp strong { color:var(--cyan); }
+.dropdown-menu { background:#14162c; border:1px solid rgba(155,92,255,.3); }
+.dropdown-item:hover { color:#fff; background:linear-gradient(90deg,rgba(155,92,255,.3),rgba(39,224,255,.13)); }
+.hero-section { padding:0; background:none; }
+.hero-carousel { border-radius:0; background:#080914; }
+.hero-carousel .carousel-item { height:clamp(480px,72vh,720px); }
+.hero-carousel img { filter:saturate(1.16); }
+.hero-carousel .carousel-item::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(5,6,19,.95),rgba(5,6,19,.7) 45%,rgba(5,6,19,.2)),linear-gradient(0deg,#080914,transparent 40%); }
+.hero-carousel .carousel-caption { z-index:2; max-width:760px; bottom:18%; }
+.carousel-caption h2 { font-size:clamp(2rem,5vw,4.2rem); font-weight:900; line-height:1.1; }
+.carousel-indicators,.carousel-control-prev,.carousel-control-next { z-index:3; }
+.carousel-control-prev,.carousel-control-next { width:7%; }
+.hero-bottom { display:flex; flex-wrap:wrap; gap:14px; padding-block:20px; }
+.hero-bottom>div { flex:1; min-width:180px; text-align:center; padding:12px; border:1px solid var(--line); border-radius:10px; background:rgba(17,19,38,.6); }
+.hero-bottom i { color:var(--cyan); margin-right:8px; }
+.btn-primary,.btn-primary:hover { border:0; color:#fff; background:linear-gradient(105deg,#8a4cf3,#4d69f6 60%,#1294c7); box-shadow:0 8px 26px rgba(111,77,244,.4); }
+.benefits-section,.about-section { background:transparent; }
+.faq-section,.courses-section { background:rgba(17,19,38,.45); }
+.benefit-card,.filter-bar { background:rgba(17,19,38,.85); }
+.benefit-icon { background:rgba(155,92,255,.18); }
+.form-control,.form-select { background-color:#12142a; border-color:rgba(92,178,255,.25); }
+.course-card { position:relative; background:linear-gradient(145deg,#1b1c39,#0c0e1d); border-color:rgba(171,137,255,.22); }
+.course-card::before { content:""; position:absolute; inset:0 0 auto; height:3px; z-index:2; background:linear-gradient(90deg,var(--purple),var(--cyan),#ff4fc8); }
+.course-card:hover { border-color:rgba(72,218,255,.6); }
+.course-bottom .btn.added { background:#16845c; }
+.faq-accordion { --bs-accordion-bg:#111326; --bs-accordion-active-bg:#171a33; }
+.faq-accordion .accordion-button:not(.collapsed) { background:#171a33; }
+.footer-edu { background:#05060f; border-top:1px solid rgba(155,92,255,.25); }
+.about-stamp { background:#171a33; }
+.offcanvas { --bs-offcanvas-bg:#111326; }
+@media (max-width:767.98px) { .hero-carousel .carousel-item { height:500px; } }
+
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-edu sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#inicio" aria-label="EduOnline, inicio">
+        <span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span>
+        Edu<span class="brand-light">Online</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal"
+        aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Categorías</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#cursos" data-filter-link="Programación">Programación</a></li>
+              <li><a class="dropdown-item" href="#cursos" data-filter-link="Diseño">Diseño gráfico</a></li>
+              <li><a class="dropdown-item" href="#cursos" data-filter-link="Negocios">Negocios</a></li>
+              <li><a class="dropdown-item" href="#cursos" data-filter-link="Marketing">Marketing digital</a></li>
+              <li><a class="dropdown-item" href="#cursos" data-filter-link="Idiomas">Idiomas</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Plataformas</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#plataformas">Aula virtual</a></li>
+              <li><a class="dropdown-item" href="#plataformas">Clases en vivo</a></li>
+              <li><a class="dropdown-item" href="#plataformas">Contenido grabado</a></li>
+              <li><a class="dropdown-item" href="#plataformas">Certificados</a></li>
+              <li><a class="dropdown-item" href="#plataformas">Comunidad</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Nosotros</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#nosotros">Quiénes somos</a></li>
+              <li><a class="dropdown-item" href="#nosotros">Nuestra misión</a></li>
+              <li><a class="dropdown-item" href="#nosotros">Docentes</a></li>
+              <li><a class="dropdown-item" href="#contacto">Contacto</a></li>
+              <li><a class="dropdown-item" href="#preguntas">Preguntas frecuentes</a></li>
+            </ul>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <button class="btn btn-outline-light btn-sm position-relative cart-nav-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#panelCarrito" aria-controls="panelCarrito">
+              <i class="bi bi-bag-check me-1"></i> Mi lista
+              <span id="cartCount" class="badge rounded-pill bg-warning text-dark ms-1">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="contenido">
+    <!-- HERO / CAROUSEL -->
+    <section id="inicio" class="hero-section">
+      <h1 class="visually-hidden">EduOnline: cursos en línea</h1>
+        <div id="carruselCursos" class="carousel slide carousel-fade hero-carousel " data-bs-ride="carousel" data-bs-interval="4000">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carruselCursos" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Diapositiva 1"></button>
+            <button type="button" data-bs-target="#carruselCursos" data-bs-slide-to="1" aria-label="Diapositiva 2"></button>
+            <button type="button" data-bs-target="#carruselCursos" data-bs-slide-to="2" aria-label="Diapositiva 3"></button>
+            <button type="button" data-bs-target="#carruselCursos" data-bs-slide-to="3" aria-label="Diapositiva 4"></button>
+            <button type="button" data-bs-target="#carruselCursos" data-bs-slide-to="4" aria-label="Diapositiva 5"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85" class="d-block w-100" alt="Persona trabajando en una computadora portátil">
+              <div class="carousel-caption text-start">
+                <span class="slide-tag">01 / TECNOLOGÍA</span>
+                <h2>Domina nuevas herramientas digitales</h2>
+                <p>Convierte tus ideas en proyectos reales.</p>
+                <a href="#cursos" class="btn btn-primary btn-lg">Explorar cursos</a>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=1600&q=85" class="d-block w-100" alt="Espacio de trabajo creativo con computadora">
+              <div class="carousel-caption text-start">
+                <span class="slide-tag">02 / DISEÑO</span>
+                <h2>Da forma a tu creatividad</h2>
+                <p>Aprende diseño y comunica tus ideas visualmente.</p>
+                <a href="#cursos" class="btn btn-primary btn-lg">Ver programas</a>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1600&q=85" class="d-block w-100" alt="Equipo colaborando alrededor de una mesa">
+              <div class="carousel-caption text-start">
+                <span class="slide-tag">03 / NEGOCIOS</span>
+                <h2>Haz crecer tus proyectos</h2>
+                <p>Organiza, planifica y lleva tus ideas más lejos.</p>
+                <a href="#cursos" class="btn btn-primary btn-lg">Quiero aprender</a>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=85" class="d-block w-100" alt="Estudiantes aprendiendo juntos">
+              <div class="carousel-caption text-start">
+                <span class="slide-tag">04 / APRENDIZAJE</span>
+                <h2>Estudia desde donde estés</h2>
+                <p>Accede a tus clases cuando mejor te convenga.</p>
+                <a href="#plataformas" class="btn btn-primary btn-lg">Conocer el aula</a>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=1600&q=85" class="d-block w-100" alt="Persona tomando notas durante una clase virtual">
+              <div class="carousel-caption text-start">
+                <span class="slide-tag">05 / TU FUTURO</span>
+                <h2>Tu esfuerzo merece nuevas oportunidades</h2>
+                <p>Avanza paso a paso y celebra cada logro.</p>
+                <a href="#cursos" class="btn btn-primary btn-lg">Elegir un curso</a>
+              </div>
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#carruselCursos" data-bs-slide="prev" aria-label="Anterior">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carruselCursos" data-bs-slide="next" aria-label="Siguiente">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          </button>
+        </div>
+      <div class="container hero-bottom">
+        <div><i class="bi bi-collection-play"></i>6 cursos en línea</div>
+        <div><i class="bi bi-clock-history"></i>A tu ritmo</div>
+        <div><i class="bi bi-award"></i>Con certificado</div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="benefits-section py-5" id="plataformas">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-4"><div class="benefit-card"><span class="benefit-icon"><i class="bi bi-laptop"></i></span><div><h3>Aprende en línea</h3><p>Estudia desde tu computadora o celular.</p></div></div></div>
+          <div class="col-md-4"><div class="benefit-card"><span class="benefit-icon"><i class="bi bi-clock-history"></i></span><div><h3>A tu propio ritmo</h3><p>Organiza tus horarios y avanza a tu manera.</p></div></div></div>
+          <div class="col-md-4"><div class="benefit-card"><span class="benefit-icon"><i class="bi bi-award"></i></span><div><h3>Certifica tu avance</h3><p>Obtén un certificado al completar tu curso.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURSOS -->
+    <section id="cursos" class="courses-section section-space">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="eyebrow">CATÁLOGO EDUONLINE</span>
+          <h2>Encuentra tu próximo <span>curso</span></h2>
+          <p>Programas pensados para desarrollar habilidades que abren puertas.</p>
+        </div>
+
+        <div class="filter-bar row g-2 align-items-center mb-4">
+          <div class="col-lg-6">
+            <label class="visually-hidden" for="buscarCurso">Buscar curso</label>
+            <div class="search-box"><i class="bi bi-search"></i><input id="buscarCurso" type="search" class="form-control" placeholder="Buscar por nombre o palabra clave..."></div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <label class="visually-hidden" for="filtroCategoria">Categoría</label>
+            <select id="filtroCategoria" class="form-select"><option value="Todas">Todas las categorías</option><option>Programación</option><option>Diseño</option><option>Negocios</option><option>Marketing</option><option>Idiomas</option></select>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <label class="visually-hidden" for="ordenPrecio">Ordenar por precio</label>
+            <select id="ordenPrecio" class="form-select"><option value="default">Ordenar cursos</option><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option></select>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <p class="results-label mb-0" id="resultadosCursos" aria-live="polite">Mostrando cursos disponibles</p>
+          <button id="limpiarFiltros" class="btn btn-link btn-sm text-decoration-none">Limpiar filtros</button>
+        </div>
+        <div id="listaCursos" class="row g-4"></div>
+        <div id="sinResultados" class="empty-state d-none"><i class="bi bi-search"></i><h3>No encontramos cursos</h3><p>Prueba con otra palabra o cambia los filtros.</p></div>
+      </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section id="nosotros" class="about-section section-space">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <div class="about-image-wrap">
+              <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1100&q=85" alt="Equipo de personas colaborando en un espacio de trabajo" class="img-fluid about-image">
+              <div class="about-stamp"><strong>Aprender</strong><span>te abre caminos</span></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <span class="eyebrow">SOBRE EDUONLINE</span>
+            <h2 class="display-title">El conocimiento es una inversión en ti.</h2>
+            <p class="about-copy">Somos una plataforma educativa que acerca la formación práctica a todas las personas. Reunimos cursos claros, recursos digitales y contenidos que puedes aplicar en tus estudios, trabajo o emprendimiento.</p>
+            <div class="about-point"><i class="bi bi-check-circle-fill"></i><span>Contenidos organizados y fáciles de seguir.</span></div>
+            <div class="about-point"><i class="bi bi-check-circle-fill"></i><span>Aprendizaje flexible desde cualquier lugar.</span></div>
+            <div class="about-point"><i class="bi bi-check-circle-fill"></i><span>Temas actuales para crecer profesionalmente.</span></div>
+            <a href="#cursos" class="btn btn-primary mt-3">Conoce nuestros cursos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="preguntas" class="faq-section section-space">
+      <div class="container narrow-container">
+        <div class="section-heading text-center">
+          <span class="eyebrow">TE ACOMPAÑAMOS</span>
+          <h2>Preguntas frecuentes</h2>
+        </div>
+        <div class="accordion accordion-flush faq-accordion" id="faqEdu">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">¿Cómo puedo inscribirme?</button></h3><div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqEdu"><div class="accordion-body">Presiona el botón “Inscribirse” del curso que te interesa. Se agregará a tu lista y podrás revisar el total desde “Mi lista”.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">¿Puedo estudiar desde mi celular?</button></h3><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqEdu"><div class="accordion-body">Sí. La página se adapta a celulares, tabletas y computadoras. Los cursos se presentan como una demostración académica.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">¿La inscripción realiza un pago real?</button></h3><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqEdu"><div class="accordion-body">No. Este proyecto es una demostración de Diseño Web I. No procesa pagos ni registra matrículas reales.</div></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contacto" class="footer-edu">
+    <div class="container">
+      <div class="row g-4 py-5">
+        <div class="col-md-4">
+          <a class="footer-brand" href="#inicio"><i class="bi bi-mortarboard-fill me-2"></i>EduOnline</a>
+          <p class="footer-about mt-3">Aprendizaje práctico para construir nuevas oportunidades. Crece con nosotros, un curso a la vez.</p>
+          <ul class="contact-list">
+            <li><i class="bi bi-geo-alt"></i><span>Santa Cruz de la Sierra, Bolivia</span></li>
+            <li><i class="bi bi-telephone"></i><span>+591 700 00000</span></li>
+            <li><i class="bi bi-envelope"></i><span>contacto@eduonline.example</span></li>
+            <li><i class="bi bi-clock"></i><span>Lunes a viernes: 08:00–18:00</span></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h2 class="footer-title">Enlaces rápidos</h2>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li><li><a href="#cursos">Catálogo de cursos</a></li><li><a href="#nosotros">Sobre nosotros</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h2 class="footer-title">Redes sociales</h2>
+          <div class="social-links">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between gap-2">
+        <span>© <span id="anioActual"></span> EduOnline. Proyecto académico.</span>
+        <span>Diseñado con Bootstrap 5 · Hecho para aprender</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PANEL DE LISTA / CARRITO -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="panelCarrito" aria-labelledby="tituloCarrito">
+    <div class="offcanvas-header">
+      <div><span class="eyebrow">TUS ELECCIONES</span><h2 class="offcanvas-title h4 mb-0" id="tituloCarrito">Mi lista de cursos</h2></div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="itemsCarrito" class="cart-items"></div>
+      <div id="carritoVacio" class="cart-empty"><i class="bi bi-bag"></i><p>Aún no agregaste cursos.</p><a href="#cursos" id="irCursos" class="btn btn-outline-info">Explorar cursos</a></div>
+      <div class="cart-total mt-4">
+        <div class="d-flex justify-content-between"><span>Cantidad de cursos</span><strong id="totalCantidad">0</strong></div>
+        <div class="d-flex justify-content-between fs-5 mt-2"><span>Total referencial</span><strong id="totalPrecio">Bs 0</strong></div>
+        <p class="small text-secondary mt-2">No se realiza ningún cobro. Es una simulación académica.</p>
+        <button id="vaciarCarrito" class="btn btn-outline-danger w-100 mt-2" type="button">Vaciar mi lista</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="avisoToast" class="toast align-items-center text-bg-success border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex"><div class="toast-body"><i class="bi bi-check-circle-fill me-2"></i><span id="textoToast">Curso agregado.</span></div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Cerrar"></button></div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS: necesario para menú, carrusel, acordeón y panel -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+/* EDUONLINE - lógica de cursos, filtros y lista persistente.
+   Los datos están separados de la presentación para facilitar futuras ampliaciones. */
+"use strict";
+
+const cursos = [
+  {
+    id: 1, titulo: "Desarrollo Web desde Cero", categoria: "Programación",
+    descripcion: "Construye sitios web modernos con HTML, CSS y JavaScript.",
+    precio: 180, duracion: "8 semanas", nivel: "Principiante",
+    imagen: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80",
+    alt: "Computadora con código de programación"
+  },
+  {
+    id: 2, titulo: "Diseño Gráfico Creativo", categoria: "Diseño",
+    descripcion: "Aprende composición, color y comunicación visual.",
+    precio: 150, duracion: "6 semanas", nivel: "Principiante",
+    imagen: "https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=900&q=80",
+    alt: "Herramientas y materiales de diseño"
+  },
+  {
+    id: 3, titulo: "Marketing Digital Estratégico", categoria: "Marketing",
+    descripcion: "Planifica campañas y conecta marcas con sus clientes.",
+    precio: 210, duracion: "7 semanas", nivel: "Intermedio",
+    imagen: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80",
+    alt: "Panel de análisis de marketing en una computadora"
+  },
+  {
+    id: 4, titulo: "Emprendimiento y Negocios", categoria: "Negocios",
+    descripcion: "Convierte una idea en un proyecto organizado y viable.",
+    precio: 170, duracion: "5 semanas", nivel: "Principiante",
+    imagen: "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80",
+    alt: "Equipo planificando un proyecto"
+  },
+  {
+    id: 5, titulo: "Inglés para el Trabajo", categoria: "Idiomas",
+    descripcion: "Mejora tu vocabulario y comunicación en situaciones laborales.",
+    precio: 130, duracion: "10 semanas", nivel: "Principiante",
+    imagen: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80",
+    alt: "Libros y cuaderno para estudiar"
+  },
+  {
+    id: 6, titulo: "Python: Programación Práctica", categoria: "Programación",
+    descripcion: "Resuelve problemas y crea tus primeros programas con Python.",
+    precio: 230, duracion: "9 semanas", nivel: "Intermedio",
+    imagen: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=900&q=80",
+    alt: "Código en pantalla"
+  }
+];
+
+// Quita tildes para que "programacion" encuentre "Programación".
+const normalizar = texto => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+const STORAGE_KEY = "eduonline_lista_v1";
+let listaCursos = cargarLista();
+
+const listaCursosEl = document.getElementById("listaCursos");
+const buscarEl = document.getElementById("buscarCurso");
+const categoriaEl = document.getElementById("filtroCategoria");
+const ordenEl = document.getElementById("ordenPrecio");
+const resultadosEl = document.getElementById("resultadosCursos");
+const sinResultadosEl = document.getElementById("sinResultados");
+const toastEl = document.getElementById("avisoToast");
+
+function cargarLista() {
+  try {
+    const guardado = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(guardado) ? guardado.filter(id => cursos.some(curso => curso.id === id)) : [];
+  } catch (error) {
+    console.warn("No se pudo leer la lista guardada:", error);
+    return [];
+  }
+}
+
+function guardarLista() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(listaCursos));
+  } catch (error) {
+    console.warn("El navegador no permitió guardar la lista:", error);
+  }
+}
+
+function formatoPrecio(precio) {
+  return `Bs ${precio.toLocaleString("es-BO")}`;
+}
+
+function nivelClase(nivel) {
+  if (nivel === "Intermedio") return "level-intermedio";
+  if (nivel === "Avanzado") return "level-avanzado";
+  return "";
+}
+
+function crearTarjeta(curso) {
+  const agregado = listaCursos.includes(curso.id);
+  return `
+    <div class="col-md-6 col-lg-4">
+      <article class="course-card">
+        <div class="course-image-wrap">
+          <img class="course-image" src="${curso.imagen}" alt="${curso.alt}" loading="lazy">
+          <span class="course-category">${curso.categoria}</span>
+        </div>
+        <div class="course-body">
+          <div><span class="level-badge ${nivelClase(curso.nivel)}">${curso.nivel}</span></div>
+          <h3>${curso.titulo}</h3>
+          <p class="course-description">${curso.descripcion}</p>
+          <div class="course-meta">
+            <span><i class="bi bi-clock"></i>${curso.duracion}</span>
+            <span><i class="bi bi-play-circle"></i>En línea</span>
+          </div>
+          <div class="course-bottom">
+            <div class="course-price">${formatoPrecio(curso.precio)}<small>Precio referencial</small></div>
+            <button class="btn btn-primary ${agregado ? "added" : ""}" type="button"
+              data-add-course="${curso.id}" ${agregado ? "disabled" : ""}>
+              <i class="bi ${agregado ? "bi-check2" : "bi-plus-lg"} me-1"></i>${agregado ? "En mi lista" : "Inscribirse"}
+            </button>
+          </div>
+        </div>
+      </article>
+    </div>`;
+}
+
+function mostrarCursos() {
+  let filtrados = [...cursos];
+  const busqueda = normalizar(buscarEl.value.trim());
+  const categoria = categoriaEl.value;
+
+  if (busqueda) {
+    filtrados = filtrados.filter(curso =>
+      normalizar(`${curso.titulo} ${curso.descripcion} ${curso.categoria}`).includes(busqueda)
+    );
+  }
+  if (categoria !== "Todas") {
+    filtrados = filtrados.filter(curso => curso.categoria === categoria);
+  }
+  if (ordenEl.value === "asc") filtrados.sort((a, b) => a.precio - b.precio);
+  if (ordenEl.value === "desc") filtrados.sort((a, b) => b.precio - a.precio);
+
+  listaCursosEl.innerHTML = filtrados.map(crearTarjeta).join("");
+  resultadosEl.textContent = `Mostrando ${filtrados.length} de ${cursos.length} cursos`;
+  sinResultadosEl.classList.toggle("d-none", filtrados.length !== 0);
+}
+
+function actualizarCarrito() {
+  const seleccionados = cursos.filter(curso => listaCursos.includes(curso.id));
+  const cantidad = seleccionados.length;
+  const total = seleccionados.reduce((suma, curso) => suma + curso.precio, 0);
+
+  document.getElementById("cartCount").textContent = cantidad;
+  document.getElementById("totalCantidad").textContent = cantidad;
+  document.getElementById("totalPrecio").textContent = formatoPrecio(total);
+
+  const itemsEl = document.getElementById("itemsCarrito");
+  const vacioEl = document.getElementById("carritoVacio");
+  vacioEl.classList.toggle("d-none", cantidad > 0);
+
+  itemsEl.innerHTML = seleccionados.map(curso => `
+    <div class="cart-row">
+      <div>
+        <h3>${curso.titulo}</h3>
+        <p>${curso.duracion} · ${curso.nivel}</p>
+        <button type="button" class="remove-course" data-remove-course="${curso.id}"><i class="bi bi-trash3 me-1"></i>Quitar</button>
+      </div>
+      <strong>${formatoPrecio(curso.precio)}</strong>
+    </div>`).join("");
+}
+
+function mostrarAviso(mensaje) {
+  document.getElementById("textoToast").textContent = mensaje;
+  bootstrap.Toast.getOrCreateInstance(toastEl, { delay: 2600 }).show();
+}
+
+listaCursosEl.addEventListener("click", (evento) => {
+  const boton = evento.target.closest("[data-add-course]");
+  if (!boton) return;
+
+  const id = Number(boton.dataset.addCourse);
+  const curso = cursos.find(item => item.id === id);
+  if (!curso || listaCursos.includes(id)) return;
+
+  listaCursos.push(id);
+  guardarLista();
+  mostrarCursos();
+  actualizarCarrito();
+  const total = cursos.filter(c => listaCursos.includes(c.id)).reduce((t, c) => t + c.precio, 0);
+  alert(`Curso: ${curso.titulo}\nPrecio: ${formatoPrecio(curso.precio)}\nCantidad acumulada: ${listaCursos.length}\nTotal acumulado: ${formatoPrecio(total)}`);
+
+  // El botón muestra "Inscrito" en verde durante 2 segundos.
+  const nuevo = listaCursosEl.querySelector(`[data-add-course="${id}"]`);
+  if (nuevo) {
+    nuevo.textContent = "Inscrito";
+    setTimeout(() => { nuevo.innerHTML = '<i class="bi bi-check2 me-1"></i>En mi lista'; }, 2000);
+  }
+});
+
+document.getElementById("itemsCarrito").addEventListener("click", (evento) => {
+  const boton = evento.target.closest("[data-remove-course]");
+  if (!boton) return;
+  const id = Number(boton.dataset.removeCourse);
+  listaCursos = listaCursos.filter(item => item !== id);
+  guardarLista();
+  mostrarCursos();
+  actualizarCarrito();
+  mostrarAviso("Curso quitado de tu lista.");
+});
+
+document.getElementById("vaciarCarrito").addEventListener("click", () => {
+  listaCursos = [];
+  guardarLista();
+  mostrarCursos();
+  actualizarCarrito();
+  mostrarAviso("Tu lista quedó vacía.");
+});
+
+buscarEl.addEventListener("input", mostrarCursos);
+categoriaEl.addEventListener("change", mostrarCursos);
+ordenEl.addEventListener("change", mostrarCursos);
+
+document.getElementById("limpiarFiltros").addEventListener("click", () => {
+  buscarEl.value = "";
+  categoriaEl.value = "Todas";
+  ordenEl.value = "default";
+  mostrarCursos();
+});
+
+document.querySelectorAll("[data-filter-link]").forEach(enlace => {
+  enlace.addEventListener("click", () => {
+    categoriaEl.value = enlace.dataset.filterLink;
+    mostrarCursos();
+  });
+});
+
+document.getElementById("irCursos").addEventListener("click", () => {
+  bootstrap.Offcanvas.getInstance(document.getElementById("panelCarrito")).hide();
+});
+
+document.getElementById("anioActual").textContent = new Date().getFullYear();
+
+// Inicio: dibujar catálogo y recuperar la lista guardada.
+mostrarCursos();
+actualizarCarrito();
+
+</script>
+</body>
+</html>
